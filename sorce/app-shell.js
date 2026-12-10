@@ -31,8 +31,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeSidebar();
   });
 
-  // 2. Auto-build Role-Specific Mobile Bottom Navigation from Sidebar
+  // 1b. Desktop Collapsible Sidebar Toggle + Topbar Logout Action
   const shell = document.querySelector('.app-shell');
+  const topbarLeft = document.querySelector('.topbar-left');
+  const topbarRight = document.querySelector('.topbar-right');
+
+  if (shell && sidebar && topbarLeft && !document.getElementById('sidebarCollapseBtn')) {
+    const collapseBtn = document.createElement('button');
+    collapseBtn.id = 'sidebarCollapseBtn';
+    collapseBtn.type = 'button';
+    collapseBtn.className = 'sidebar-collapse-btn';
+    collapseBtn.setAttribute('aria-label', 'ย่อหรือขยายแถบเมนูด้านข้าง');
+    collapseBtn.title = 'ย่อ/ขยายเมนู';
+    collapseBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16" /></svg>`;
+    collapseBtn.addEventListener('click', () => {
+      shell.classList.toggle('sidebar-collapsed');
+    });
+    topbarLeft.insertBefore(collapseBtn, topbarLeft.firstChild);
+  }
+
+  if (topbarRight && sidebar && !topbarRight.querySelector('.topbar-logout-btn')) {
+    const logoutLink = document.createElement('a');
+    logoutLink.href = 'index.html';
+    logoutLink.className = 'topbar-logout-btn hidden sm:inline-flex btn btn-secondary btn-sm text-[#DC2626] hover:bg-[#FEF2F2] hover:border-[#FECACA]';
+    logoutLink.textContent = 'ออกจากระบบ';
+    topbarRight.appendChild(logoutLink);
+  }
+
+  // 2. Auto-build Role-Specific Mobile Bottom Navigation from Sidebar
   if (sidebar && shell && !document.querySelector('.mobile-bottom-nav')) {
     const primaryLinks = Array.from(sidebar.querySelectorAll('.sidebar-nav a.sidebar-link'))
       .filter((a) => !a.getAttribute('target'))
