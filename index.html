@@ -1,150 +1,156 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <link rel="icon" type="image/png" href="/img/MJU university.png" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>reg.mju</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบลงทะเบียน มหาวิทยาลัยแม่โจ้ — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  
-     <!-- ใช้ฟอนต์ K2D -->
-    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <style type="text/tailwindcss">
-        @layer base {
-            body {
-            @apply font-k2d;
-            }
-        }
-
-        @layer utilities {
-            .font-k2d {
-            font-family: 'K2D', sans-serif;
-            }
-        }
-    </style>
-
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="min-h-screen flex flex-col">
 
-<!-- Header -->
-  <header class="bg-gray-50 text-green-700 py-2 shadow">
-        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
-
-            <!-- ข้อความบรรทัดเดียว -->
-            <div class="flex items-center gap-2">
-                <!-- โลโก้ -->
-                <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png"
-                    alt="MJU Logo" class="w-24 h-auto">
-
-                <!-- ข้อความสองบรรทัด + เส้นแนวตั้ง -->
-                <div class="flex flex-col pr-2 border-r-2 border-gray-300">
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        ระบบลงทะเบียน
-                    </span>
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        มหาวิทยาลัยแม่โจ้
-                    </span>
-                </div>
-
-                <!-- รูปด้านหลังเส้น -->
-                <img src="/img/MJU university.png" alt="รูปหลังเส้น" class="w-24 h-auto rounded-md">
-            </div>
+  <!-- Public Header & Navigation -->
+  <header class="bg-white border-b border-[#E5E7EB] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="ตราสัญลักษณ์มหาวิทยาลัยแม่โจ้"
+          class="w-10 h-10 object-contain shrink-0"
+        />
+        <div class="leading-tight truncate">
+          <div class="text-[15px] font-bold text-[#087A43] truncate">REG MJU</div>
+          <div class="text-xs text-[#64748B] truncate">ระบบลงทะเบียน มหาวิทยาลัยแม่โจ้</div>
         </div>
-  </header>
-<!-- Navigation -->
-  <nav class="bg-green-700 relative">
-    <div class="max-w-6xl mx-auto px-4 py-3">
+      </a>
 
-      <!-- ปุ่ม toggle menu (มือถือ) -->
-      <div class="flex justify-end md:hidden">
-        <button id="menuToggle" class="text-green-50 focus:outline-none" aria-label="Toggle menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#64748B]">
+        <a href="index.html" class="text-[#087A43] font-semibold">หน้าแรก</a>
+        <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="hover:text-[#1F2937] transition-colors">ข่าวสาร</a>
+        <a href="https://library.mju.ac.th/2022/" target="_blank" rel="noopener" class="hover:text-[#1F2937] transition-colors">ระบบ Library</a>
+        <a href="https://www.mju.ac.th/th/Contact.html" target="_blank" rel="noopener" class="hover:text-[#1F2937] transition-colors">ติดต่อสอบถาม</a>
+        <a href="SelectLogin.html" class="btn btn-primary btn-sm">เข้าสู่ระบบ</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-2 md:hidden">
+        <a href="SelectLogin.html" class="btn btn-primary btn-sm">เข้าสู่ระบบ</a>
+        <button id="publicMenuToggle" type="button" class="topbar-menu-btn !inline-flex" aria-label="เปิดเมนูนำทาง">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
-
-      <!-- เมนู -->
-      <div id="menuContent"
-           class="hidden md:flex md:flex-row md:justify-end gap-4 mt-4 md:mt-0 text-green-50 font-medium text-left
-                  absolute top-full right-4 z-50 bg-green-700 shadow-lg rounded-md w-48 p-3
-                  md:static md:bg-transparent md:shadow-none md:rounded-none md:w-auto md:p-0">
-        <a href="i.html" class="block md:inline hover:underline py-1">หน้าแรก</a>
-        <a href="https://pr.mju.ac.th/" target="_blank" class="block md:inline hover:underline py-1">ข่าวสาร</a>
-        <a href="https://library.mju.ac.th/2022/" target="_blank" class="block md:inline hover:underline py-1">ระบบ Library</a>
-        <a href="https://www.mju.ac.th/th/Contact.html" target="_blank" class="block md:inline hover:underline py-1">ติดต่อสอบถาม</a>
-        <a href="SelectLogin.html" class="block md:inline hover:underline py-1">เข้าสู่ระบบ</a>
-      </div>
-
     </div>
-  </nav>
- <!-- Hero Section -->
-<section id="home" class="bg-white py-20">
-  <div class="container mx-auto text-center px-4">
-    <h2 class="text-4xl font-bold mb-4">ยินดีต้อนรับสู่เว็บไซต์ของมหาวิทยาลัย</h2>
 
-  </div>
-</section>
-
-<!-- ข่าวประชาสัมพันธ์ -->
-<section id="news" class="py-16 bg-gray-100">
-  <div class="container mx-auto px-4">
-    <h3 class="text-3xl font-semibold text-center mb-10">ข่าวประชาสัมพันธ์</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <!-- ข่าวที่ 1 -->
-      <div class="bg-white shadow-md rounded overflow-hidden">
-        <img src="/img/News1.jpg" alt="ข่าว 1" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h4 class="text-xl font-bold mb-2">รักษาสภาพลาพักการศึกษา</h4>
-          <p class="text-gray-700">นักศึกษาที่ยังไม่ได้ลงทะเบียนเรียน 1/2568 ให้ทำเรื่องผ่าน mju.ac.th ได้จนถึงวันที่ 12 ก.ค. 2568</p>
-        </div>
-      </div>
-
-      <!-- ข่าวที่ 2 -->
-      <div class="bg-white shadow-md rounded overflow-hidden">
-        <img src="/img/News2.jpg" alt="ข่าว 2" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h4 class="text-xl font-bold mb-2">ผษ101-เกษตรเพื่อชีวิต 10100214 1/2568</h4>
-          <p class="text-gray-700">โปรดเข้ากลุ่มเรียนผ่าน facebook หรือ Scan QR Code เพื่อรับข่าวสาร</p>
-        </div>
-      </div>
-
-      <!-- ข่าวที่ 3 -->
-      <div class="bg-white shadow-md rounded overflow-hidden">
-        <img src="/img/News3.gif" alt="ข่าว 3" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h4 class="text-xl font-bold mb-2">ห้องเรียนอยู่ไหนนะ?</h4>
-          <p class="text-gray-700">Scan QR Code เพื่อตรวจสอบสถานที่เรียน</p>
-        </div>
-      </div>
-
+    <!-- Mobile Nav Dropdown -->
+    <div id="publicMenu" class="hidden md:hidden border-t border-[#E5E7EB] bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="index.html" class="block px-3 py-2 rounded-md bg-[#E9F7EF] text-[#087A43] font-semibold">หน้าแรก</a>
+      <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-md text-[#64748B] hover:bg-[#F5F7F6]">ข่าวสาร</a>
+      <a href="https://library.mju.ac.th/2022/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-md text-[#64748B] hover:bg-[#F5F7F6]">ระบบ Library</a>
+      <a href="https://www.mju.ac.th/th/Contact.html" target="_blank" rel="noopener" class="block px-3 py-2 rounded-md text-[#64748B] hover:bg-[#F5F7F6]">ติดต่อสอบถาม</a>
     </div>
-  </div>
-</section>
+  </header>
 
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-white border-b border-[#E5E7EB]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-3xl">
+          <span class="badge badge-green mb-4">ภาคการศึกษาที่ 1 / 2568</span>
+          <h1 class="text-2xl sm:text-4xl font-bold text-[#1F2937] tracking-tight leading-snug mb-3">
+            ระบบบริการการศึกษาและลงทะเบียน<br class="hidden sm:inline" /> มหาวิทยาลัยแม่โจ้
+          </h1>
+          <p class="text-sm sm:text-base text-[#64748B] leading-relaxed mb-6 max-w-2xl">
+            ศูนย์รวมบริการด้านวิชาการสำหรับนักศึกษาและอาจารย์ ตรวจสอบตารางเรียน ตารางสอน ตารางการใช้ห้องเรียน ปฏิทินการศึกษา และบันทึกผลการเรียนได้ในระบบเดียว
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="SelectLogin.html" class="btn btn-primary">
+              เข้าสู่ระบบ REG MJU
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#news" class="btn btn-secondary">ดูข่าวประชาสัมพันธ์</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Footer -->
-  <footer class="bg-green-700 text-white text-center p-4 mt-10">
-    <p>&copy; 2025 มหาวิทยาลัยของฉัน. สงวนลิขสิทธิ์.</p>
+    <!-- Announcements & News -->
+    <section id="news" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1F2937]">ข่าวประชาสัมพันธ์</h2>
+          <p class="text-sm text-[#64748B] mt-1">ประกาศและข้อมูลสำคัญสำหรับนักศึกษาและบุคลากร</p>
+        </div>
+        <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="text-sm font-semibold text-[#087A43] hover:underline">
+          ดูข่าวทั้งหมด →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ข่าวที่ 1 -->
+        <article class="card overflow-hidden flex flex-col">
+          <div class="aspect-[16/9] bg-[#F8FAFC] border-b border-[#E5E7EB] overflow-hidden">
+            <img src="img/News1.jpg" alt="รักษาสภาพลาพักการศึกษา" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="mb-2">
+              <span class="badge badge-amber">กำหนดการสำคัญ</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1F2937] mb-2">รักษาสภาพลาพักการศึกษา</h3>
+            <p class="text-sm text-[#64748B] leading-relaxed">
+              นักศึกษาที่ยังไม่ได้ลงทะเบียนเรียน 1/2568 ให้ทำเรื่องผ่าน mju.ac.th ได้จนถึงวันที่ 12 ก.ค. 2568
+            </p>
+          </div>
+        </article>
+
+        <!-- ข่าวที่ 2 -->
+        <article class="card overflow-hidden flex flex-col">
+          <div class="aspect-[16/9] bg-[#F8FAFC] border-b border-[#E5E7EB] overflow-hidden">
+            <img src="img/News2.jpg" alt="ผษ101-เกษตรเพื่อชีวิต 10100214 1/2568" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="mb-2">
+              <span class="badge badge-green">รายวิชาเรียน</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1F2937] mb-2">ผษ101-เกษตรเพื่อชีวิต 10100214 1/2568</h3>
+            <p class="text-sm text-[#64748B] leading-relaxed">
+              โปรดเข้ากลุ่มเรียนผ่าน Facebook หรือ Scan QR Code เพื่อรับข่าวสารและตารางเรียน
+            </p>
+          </div>
+        </article>
+
+        <!-- ข่าวที่ 3 -->
+        <article class="card overflow-hidden flex flex-col">
+          <div class="aspect-[16/9] bg-[#F8FAFC] border-b border-[#E5E7EB] overflow-hidden">
+            <img src="img/News3.gif" alt="ห้องเรียนอยู่ไหนนะ?" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="mb-2">
+              <span class="badge badge-blue">บริการนักศึกษา</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1F2937] mb-2">ห้องเรียนอยู่ไหนนะ?</h3>
+            <p class="text-sm text-[#64748B] leading-relaxed">
+              Scan QR Code เพื่อตรวจสอบสถานที่เรียนและอาคารเรียนภายในมหาวิทยาลัย
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
   </footer>
-  <script>
-    const toggleButton = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
 
-    toggleButton.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-  </script>
-
-    <script>
-    const toggleBtn = document.getElementById('menuToggle');
-    const menu = document.getElementById('menuContent');
-    toggleBtn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-    });
-  </script>
-
+  <script src="sorce/app-shell.js"></script>
 </body>
 </html>

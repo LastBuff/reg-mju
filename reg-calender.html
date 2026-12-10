@@ -1,222 +1,215 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-  <link rel="icon" type="image/png" href="/img/MJU university.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>reg.mju</title>
+  <title>ปฏิทินการศึกษา — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-  <!-- ใช้ฟอนต์ K2D -->
-  <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style type="text/tailwindcss">
-    @layer base {
-      body {
-        @apply font-k2d;
-      }
-    }
-    @layer utilities {
-      .font-k2d {
-        font-family: 'K2D', sans-serif;
-      }
-    }
-  </style>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const menuToggle = document.getElementById('menuToggle');
-        const menuContent = document.getElementById('menuContent');
-
-        if(menuToggle && menuContent) {
-            menuToggle.addEventListener('click', function () {
-                menuContent.classList.toggle('hidden');
-            });
-        }
-    });
-  </script>
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="MJU university.png" />
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-<body class="bg-gray-50 text-gray-800 font-k2d tracking-wider">
-
-    <header class="bg-gray-50 text-green-700 py-2 shadow">
-      <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png"
-            alt="MJU Logo" class="w-24 h-auto">
-          <div class="flex flex-col pr-2 border-r-2 border-gray-300">
-            <span class="text-lg md:text-xl font-medium leading-snug">
-              ระบบลงทะเบียน
-            </span>
-            <span class="text-lg md:text-xl font-medium leading-snug">
-              มหาวิทยาลัยแม่โจ้
-            </span>
-          </div>
-          <img src="/img/MJU university.png" alt="รูปหลังเส้น" class="w-24 h-auto rounded-md">
+    <!-- Student Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="เมนูหลักนักศึกษา">
+      <a href="MainPageStudent.html" class="sidebar-brand">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="MJU Logo"
+        />
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">REG MJU</span>
+          <span class="sidebar-brand-sub">ระบบทะเบียนนักศึกษา</span>
         </div>
+      </a>
 
-        <!-- ปุ่ม Logout เดสก์ท็อป -->
-        <div class="hidden md:block">
-          <a href="index.html"
-            class="bg-green-700 hover:bg-red-600 text-white font-medium py-2 px-4 rounded transition duration-300 ease-in-out">
-            Logout
-          </a>
-        </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">เมนูหลัก</div>
+        <a href="MainPageStudent.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          หน้าหลัก
+        </a>
+        <a href="StudentTimeTable.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          ตารางเรียน / สอบ
+        </a>
+        <a href="ตารางใช้ห้อง.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+          ตารางการใช้ห้องเรียน
+        </a>
+        <a href="reg-calender.html" class="sidebar-link active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+          ปฏิทินการศึกษา
+        </a>
+
+        <div class="sidebar-section-label mt-3">บริการภายนอก</div>
+        <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
+          ข่าวสารมหาวิทยาลัย
+        </a>
+        <a href="https://library.mju.ac.th/2022/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          ระบบ Library
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-logout">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          ออกจากระบบ
+        </a>
       </div>
-    </header>
+    </aside>
 
-  <!-- Navigation Bar -->
-    <nav class="bg-green-700 border-b relative">
-      <div class="max-w-6xl mx-auto px-4 py-3">
-
-        <!-- ปุ่ม toggle menu (มือถือ) -->
-        <div class="flex justify-end md:hidden">
-          <button id="menuToggle" class="text-gray-100 focus:outline-none" aria-label="Toggle menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+    <!-- Main Wrapper -->
+    <div class="app-content-wrap">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button id="sidebarOpenBtn" type="button" class="topbar-menu-btn" aria-label="เปิดเมนู">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="MainPageStudent.html">Student Portal</a>
+            <span>/</span>
+            <span class="crumb-current">ปฏิทินการศึกษา</span>
+          </nav>
         </div>
 
-        <!-- เมนู -->
-        <div id="menuContent"
-          class="hidden md:flex md:flex-row md:justify-end gap-4 mt-4 md:mt-0 text-gray-100 font-medium text-left
-          absolute top-full right-4 z-50 bg-green-700 shadow-lg rounded-md w-48 p-3
-          md:static md:bg-transparent md:shadow-none md:rounded-none md:w-auto md:p-0">
-          <a href="index.html" class="block md:inline hover:underline py-1">หน้าแรก</a>
-          <a href="StudentTimeTable.html" class="block md:inline hover:underline py-1">ตารางเรียน</a>
-          <a href="ตารางใช้ห้อง.html" class="block md:inline hover:underline py-1">ตารางการใช้ห้องเรียน</a>
-          <a href="reg-calender.html" class="block md:inline hover:underline py-1">ปฏิทินการศึกษา</a>
-
-          <!-- ปุ่ม Logout มือถือ -->
-          <a href="index.html"
-            class="block md:hidden bg-white text-green-700 font-medium py-2 px-4 rounded text-center mt-2 transition duration-300 ease-in-out hover:bg-red-600 hover:text-white">
-            Logout
-          </a>
-        </div>
-
-      </div>
-    </nav>
-
-  <div class="max-w-6xl mx-auto mt-6 px-2">
-    <h1 class="text-2xl md:text-3xl font-bold text-center text-green-700 mb-4">
-      ปฏิทินการศึกษา มหาวิทยาลัยแม่โจ้
-    </h1>
-
-    <!-- ชุดปฏิทิน -->
-    <div class="flex flex-col md:flex-row md:items-center justify-center gap-2 mb-6">
-      <label class="text-sm font-medium">ชุดปฏิทินการศึกษา:</label>
-      <select id="calendarSet" class="border border-gray-300 rounded-lg px-4 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-green-400">
-        <option value="1000">1000 : วิทยาลัยบริหารศาสตร์</option>
-        <option value="1001">1001 : ปริญญาตรี ปกติ</option>
-        <option value="1002">1002 : ปริญญาตรี สมทบ</option>
-        <option value="1003">1003 : ปริญญาตรี ภาคปกติ วิทยาเขตฯ</option>
-        <option value="1006">1006 : นักศึกษาทดลองเรียนบัณฑิตศึกษา</option>
-        <option value="2001">2001 : บัณฑิตศึกษา ปกติ</option>
-        <option value="2002">2002 : บัณฑิตศึกษา สมทบ</option>
-        <option value="3001">3001 : ปริญญาเอก ปกติ</option>
-        <option value="3002">3002 : ปริญญาเอก สมทบ</option>
-        <option value="7001">7001 : แม่โจ้ - ชุมพร</option>
-        <option value="8001">8001 : แม่โจ้ - แพร่</option>
-        <option value="9999">9999 : TEST</option>
-      </select>
-    </div>
-
-    <div class="bg-white shadow rounded-lg p-4 md:p-6">
-      <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-3 gap-4">
-        <h2 class="text-lg md:text-xl font-semibold text-green-600">ปฏิทินการศึกษา</h2>
-
-        <div class="flex flex-col md:flex-row md:gap-4 gap-2">
-          <div>
-            <label class="text-xs text-gray-600">ปีการศึกษา</label>
-            <select id="academicYear" class="border border-gray-300 rounded-lg px-2 py-1 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-green-400 w-full md:w-auto">
-              <option value="2568">2568</option>
-              <option value="2569">2569</option>
-              <option value="2570">2570</option>
-              <option value="2571">2571</option>
-              <option value="2572">2572</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-xs text-gray-600">ภาคเรียนที่</label>
-            <select id="semester" class="border border-gray-300 rounded-lg px-2 py-1 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-green-400 w-full md:w-auto">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-            </select>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <div class="user-avatar">นอ</div>
+            <div class="user-meta">
+              <span class="user-name">นางสาว นวพร อินธิแสง</span>
+              <span class="user-role">นักศึกษา • วิทยาการคอมพิวเตอร์</span>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div class="overflow-x-auto">
-        <table class="min-w-full border border-gray-300 text-xs md:text-sm">
-          <thead>
-            <tr class="bg-green-200 text-green-800">
-              <th class="border border-gray-300 px-2 md:px-3 py-1 md:py-2 text-left">รายการ</th>
-              <th class="border border-gray-300 px-2 md:px-3 py-1 md:py-2 text-center">วันที่เริ่มต้น</th>
-              <th class="border border-gray-300 px-2 md:px-3 py-1 md:py-2 text-center">วันที่สิ้นสุด</th>
-            </tr>
-          </thead>
-          <tbody id="calendarBody"></tbody>
-        </table>
-      </div>
+      <main class="app-main space-y-6">
+        <div class="page-header !mb-0">
+          <div>
+            <h1 class="page-title">ปฏิทินการศึกษา มหาวิทยาลัยแม่โจ้</h1>
+            <p class="page-subtitle">กำหนดการลงทะเบียน ชำระเงิน วันเปิด-ปิดภาคการศึกษา และช่วงสอบ</p>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <section class="card">
+          <div class="card-body grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-6">
+              <label for="calendarSet" class="form-label">ชุดปฏิทินการศึกษา</label>
+              <select id="calendarSet" class="form-select">
+                <option value="1000">1000 : วิทยาลัยบริหารศาสตร์</option>
+                <option value="1001">1001 : ปริญญาตรี ปกติ</option>
+                <option value="1002">1002 : ปริญญาตรี สมทบ</option>
+                <option value="1003">1003 : ปริญญาตรี ภาคปกติ วิทยาเขตฯ</option>
+                <option value="1006">1006 : นักศึกษาทดลองเรียนบัณฑิตศึกษา</option>
+                <option value="2001">2001 : บัณฑิตศึกษา ปกติ</option>
+                <option value="2002">2002 : บัณฑิตศึกษา สมทบ</option>
+                <option value="3001">3001 : ปริญญาเอก ปกติ</option>
+                <option value="3002">3002 : ปริญญาเอก สมทบ</option>
+                <option value="7001">7001 : แม่โจ้ - ชุมพร</option>
+                <option value="8001">8001 : แม่โจ้ - แพร่</option>
+                <option value="9999">9999 : TEST</option>
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <label for="academicYear" class="form-label">ปีการศึกษา</label>
+              <select id="academicYear" class="form-select tabular-nums">
+                <option value="2568">2568</option>
+                <option value="2569">2569</option>
+                <option value="2570">2570</option>
+                <option value="2571">2571</option>
+                <option value="2572">2572</option>
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <label for="semester" class="form-label">ภาคเรียนที่</label>
+              <select id="semester" class="form-select tabular-nums">
+                <option value="1">ภาคเรียนที่ 1</option>
+                <option value="2">ภาคเรียนที่ 2</option>
+                <option value="3">ภาคเรียนที่ 3</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar Table -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">กำหนดการสำคัญ</h2>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="badge badge-green">กิจกรรมหลัก</span>
+              <span class="badge badge-amber">เปิด / ปิดภาคการศึกษา</span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="data-table-wrap">
+              <table class="data-table min-w-[640px]">
+                <thead>
+                  <tr>
+                    <th>รายการ</th>
+                    <th class="text-center w-44">วันที่เริ่มต้น</th>
+                    <th class="text-center w-44">วันที่สิ้นสุด</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
+      </footer>
     </div>
   </div>
 
-  <!-- Main Calender -->
+  <!-- Main Calendar Script (Preserved Data & Logic) -->
   <script>
-  const mainCalendarData = {
+    const mainCalendarData = {
       "2568": {
-        //ภาคเรียนที่ 1
-        "1": [ 
+        "1": [
           { item: "ลงทะเบียนปกติ (on-line)", start: "17 มิ.ย. 2568", startTime: "00:01", end: "20 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปี 1 (ตามรหัสปีเข้า)", start: "18 มิ.ย. 2568", startTime: "00:01", end: "18 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปี 2 (ตามรหัสปีเข้า)", start: "19 มิ.ย. 2568", startTime: "08:30", end: "19 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปี 3 (ตามรหัสปีเข้า)", start: "20 มิ.ย. 2568", startTime: "08:30", end: "20 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปี 4 (ตามรหัสปีเข้า)", start: "20 มิ.ย. 2568", startTime: "08:30", end: "20 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปีอื่นๆ", start: "20 มิ.ย. 2568", startTime: "08:30", end: "20 มิ.ย. 2568", endTime: "23:59" },
-
           { item: "วันเปิดภาคการศึกษา", start: "23 มิ.ย. 2568", startTime: "08:00", end: "23 มิ.ย. 2568", endTime: "08:00" },
-
           { item: "ลงทะเบียนเพิ่ม/ลด/เปลี่ยนกลุ่ม (on-line)", start: "23 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ช่วงวันทำการเพิ่มรายวิชา", start: "23 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ช่วงวันทำการลดรายวิชา", start: "23 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ช่วงวันทำการเปลี่ยนกลุ่มรายวิชา", start: "23 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ช่วงลดรายวิชาโดยได้รับค่าหน่วยกิตคืนเต็ม", start: "12 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
-
           { item: "ลงทะเบียนล่าช้า", start: "23 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "23:59" },
           { item: "- ช่วงการขอเทียบโอนหน่วยกิตนักศึกษาใหม่", start: "17 มิ.ย. 2568", startTime: "08:30", end: "25 มิ.ย. 2568", endTime: "16:30" },
-
           { item: "งวดชำระเงินตามปกติ", start: "30 มิ.ย. 2568", startTime: "08:30", end: "6 ก.ค. 2568", endTime: "20:00" },
           { item: "- ชำระเงินที่เคาน์เตอร์ธนาคารกรุงไทยทุกสาขาทั่วประเทศ", start: "30 มิ.ย. 2568", startTime: "08:30", end: "6 ก.ค. 2568", endTime: "20:00" },
-
           { item: "ช่วงพิมพ์ใบแจ้งหนี้ผ่าน WEB", start: "30 มิ.ย. 2568", startTime: "08:30", end: "6 ก.ค. 2568", endTime: "20:00" },
           { item: "- วันแจ้งคาดว่าจะสำเร็จการศึกษาผ่านระบบออนไลน์", start: "14 ก.ค. 2568", startTime: "08:30", end: "14 ต.ค. 2568", endTime: "16:30" },
-
           { item: "ช่วงของการรักษาสภาพนักศึกษา/ลาพักการศึกษา", start: "23 มิ.ย. 2568", startTime: "08:30", end: "23 ก.ค. 2568", endTime: "16:30" },
           { item: "- วันสุดท้ายของการขอแก้ไขผลการศึกษา I", start: "23 ก.ค. 2568", startTime: "16:30", end: "23 ก.ค. 2568", endTime: "16:30" },
-
           { item: "ช่วงวันสอบกลางภาค", start: "18 ส.ค. 2568", startTime: "08:30", end: "24 ส.ค. 2568", endTime: "16:30" },
           { item: "- ช่วงวันทำการถอนรายวิชา (ติด W)", start: "7 ก.ค. 2568", startTime: "08:30", end: "9 ก.ย. 2568", endTime: "16:30" },
-
           { item: "วันสุดท้ายของการเรียนการสอน", start: "12 ต.ค. 2568", startTime: "08:00", end: "12 ต.ค. 2568", endTime: "16:30" },
-
           { item: "ช่วงวันสอบปลายภาค", start: "14 ต.ค. 2568", startTime: "08:30", end: "27 ต.ค. 2568", endTime: "16:30" },
-
           { item: "วันปิดภาคการศึกษา", start: "28 ต.ค. 2568", startTime: "08:30", end: "28 ต.ค. 2568", endTime: "16:30" },
           { item: "- วันสุดท้ายของการส่งผลการศึกษา", start: "6 พ.ย. 2568", startTime: "08:30", end: "6 พ.ย. 2568", endTime: "16:30" },
           { item: "- วันประกาศผลการศึกษา", start: "7 พ.ย. 2568", startTime: "16:30", end: "7 พ.ย. 2568", endTime: "23:30" },
-
           { item: "วันไหว้ครู", start: "24 ก.ค. 2568", startTime: "08:00", end: "24 ก.ค. 2568", endTime: "16:30" }
         ],
-
-        //ภาคเรียนที่ 2
         "2": [
           { item: "ลงทะเบียนปกติ (on-line)", start: "11 พ.ย. 2568", startTime: "0:01", end: "14 พ.ย. 2568", endTime: "23:59" },
           { item: "- ชั้นปี 1 (ตามรหัสปีเข้า)", start: "12 พ.ย. 2568", startTime: "8:30", end: "12 พ.ย. 2568", endTime: "23:59" },
@@ -244,10 +237,8 @@
           { item: "วันปิดภาคการศึกษา", start: "23 มี.ค. 2569", startTime: "8:30", end: "23 มี.ค. 2569", endTime: "16:30" },
           { item: "- วันสุดท้ายของการส่งผลการศึกษา", start: "30 มี.ค. 2569", startTime: "8:00", end: "30 มี.ค. 2569", endTime: "16:30" },
           { item: "- วันประกาศผลการศึกษา", start: "31 มี.ค. 2569", startTime: "16:30", end: "31 มี.ค. 2569", endTime: "23:30" }
-          ],
-
-          //ภาคเรียนที่ 3
-          "3": [
+        ],
+        "3": [
           { item: "ลงทะเบียนปกติ (on-line)", start: "7 เม.ย. 2569", startTime: "8:30", end: "7 เม.ย. 2569", endTime: "23:59" },
           { item: "- ชั้นปี 1 (ตามรหัสปีเข้า)", start: "17 เม.ย. 2569", startTime: "8:30", end: "17 เม.ย. 2569", endTime: "23:59" },
           { item: "- ชั้นปี 2 (ตามรหัสปีเข้า)", start: "17 เม.ย. 2569", startTime: "8:30", end: "17 เม.ย. 2569", endTime: "23:59" },
@@ -270,104 +261,90 @@
           { item: "วันปิดภาคการศึกษา", start: "15 มิ.ย. 2569", startTime: "8:30", end: "15 มิ.ย. 2569", endTime: "16:30" },
           { item: "- วันสุดท้ายของการส่งผลการศึกษา", start: "22 มิ.ย. 2569", startTime: "8:00", end: "22 มิ.ย. 2569", endTime: "16:30" },
           { item: "- วันประกาศผลการศึกษา", start: "23 มิ.ย. 2569", startTime: "16:30", end: "23 มิ.ย. 2569", endTime: "16:30" }
-          ]
+        ]
       }
+    };
 
+    const calendarReferenceMap = {
+      "1000": "1000", "1001": "1000", "1002": "1000", "1003": "1000",
+      "1006": "1000", "2001": "1000", "2002": "1000", "3001": "1000",
+      "3002": "1000", "7001": "1000", "8001": "1000", "9999": "1000"
+    };
+
+    const calendarData = { "1000": mainCalendarData };
+
+    function getReferencedCalendarSet(selectedSet) {
+      return calendarReferenceMap[selectedSet] || selectedSet;
     }
 
-  /* mapping ให้ชุดปฏิทินอื่นๆ อ้างอิงข้อมูลชุดหลัก */
-  const calendarReferenceMap = {
-    "1000": "1000", 
-    "1001": "1000", 
-    "1002": "1000", 
-    "1003": "1000", 
-    "1006": "1000", 
-    "2001": "1000", 
-    "2002": "1000", 
-    "3001": "1000", 
-    "3002": "1000", 
-    "7001": "1000", 
-    "8001": "1000", 
-    "9999": "1000", 
-  };
+    function renderTable() {
+      const set = document.getElementById('calendarSet').value;
+      const year = document.getElementById('academicYear').value;
+      const sem = document.getElementById('semester').value;
+      const body = document.getElementById('calendarBody');
+      body.innerHTML = '';
 
-  /* calendarData เก็บข้อมูลชุดหลักเท่านั้น */
-  const calendarData = {
-    "1000": mainCalendarData
-  };
+      const refSet = getReferencedCalendarSet(set);
+      const dataForSet = calendarData[refSet];
+      const rows = dataForSet?.[year]?.[sem] || [];
 
-  function getReferencedCalendarSet(selectedSet) {
-    return calendarReferenceMap[selectedSet] || selectedSet;
-  }
+      if (rows.length === 0) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="3" class="py-10 text-center text-[#64748B]">
+              ไม่พบข้อมูลปฏิทินการศึกษาสำหรับปีการศึกษาและภาคเรียนที่เลือก
+            </td>
+          </tr>
+        `;
+        return;
+      }
 
-  /* renderTable ฟังก์ชันสำหรับแสดงตารางปฏิทิน */
-  function renderTable() {
-    const set = document.getElementById('calendarSet').value;
-    const year = document.getElementById('academicYear').value;
-    const sem = document.getElementById('semester').value;
-    const body = document.getElementById('calendarBody');
-    body.innerHTML = '';
+      rows.forEach((event) => {
+        const isSub = event.item.startsWith('-');
+        const isSemesterEdge = !isSub && event.item.includes('ภาคการศึกษา');
 
-    const refSet = getReferencedCalendarSet(set);
-    const dataForSet = calendarData[refSet];
-    const rows = dataForSet?.[year]?.[sem] || [];
+        let rowClass = '';
+        let itemHtml = event.item;
 
-    /* ตรวจสอบว่ามีข้อมูลหรือไม่ */
-    if (rows.length === 0) {
-      body.innerHTML = `
-        <tr>
-          <td colspan="3" class="border border-gray-300 px-2 py-2 text-center text-red-500">
-            ไม่พบข้อมูลที่เลือก
-          </td>
-        </tr>
-      `;
-      return;
+        if (isSemesterEdge) {
+          rowClass = 'bg-[#FFFBEB]';
+          itemHtml = `<span class="font-semibold text-[#B45309]">${event.item}</span>`;
+        } else if (!isSub) {
+          rowClass = 'bg-[#E9F7EF]/45';
+          itemHtml = `<span class="font-semibold text-[#1F2937]">${event.item}</span>`;
+        } else {
+          itemHtml = `<span class="pl-4 text-[#64748B]">${event.item}</span>`;
+        }
+
+        body.innerHTML += `
+          <tr class="${rowClass}">
+            <td>${itemHtml}</td>
+            <td class="text-center tabular-nums">
+              <div class="font-medium text-[#1F2937]">${event.start}</div>
+              <div class="text-xs text-[#64748B] inline-flex items-center justify-center gap-1 mt-0.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#087A43]"></i>${event.startTime} น.
+              </div>
+            </td>
+            <td class="text-center tabular-nums">
+              <div class="font-medium text-[#1F2937]">${event.end}</div>
+              <div class="text-xs text-[#64748B] inline-flex items-center justify-center gap-1 mt-0.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#087A43]"></i>${event.endTime} น.
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      if (window.lucide) lucide.createIcons();
     }
 
-    /* แสดงสีในตาราง */
-    rows.forEach(event => {
-      let color = '';
-      if (!event.item.startsWith('-') && event.item.includes('ภาคการศึกษา')) {
-        color = 'bg-gray-200';
-      } else if (!event.item.startsWith('-')) {
-        color = 'bg-green-50';
-      }
-      body.innerHTML += `
-        <tr class="${color}">
-          <td class="border border-gray-300 px-2 md:px-3 py-1 md:py-2">${event.item}</td>
-          <td class="border border-gray-300 px-2 md:px-3 py-1 md:py-2 text-center">
-            ${event.start}<br>
-
-            <span class="text-blue-600 text-xs flex items-center justify-center"> 
-              <i data-lucide="clock" class="w-4 h-4 mr-1"></i>${event.startTime} น.
-            </span>
-          </td>
-
-          <td class="border border-gray-300 px-2 md:px-3 py-1 md:py-2 text-center">
-            ${event.end}<br>
-            <span class="text-blue-600 text-xs flex items-center justify-center">
-              <i data-lucide="clock" class="w-4 h-4 mr-1"></i>${event.endTime} น.
-            </span>
-          </td>
-
-        </tr>`;
+    document.querySelectorAll('#calendarSet, #academicYear, #semester').forEach((el) => {
+      el.addEventListener('change', renderTable);
     });
-    lucide.createIcons();
-  }
 
-  document.querySelectorAll('#calendarSet, #academicYear, #semester').forEach(el => {
-    el.addEventListener('change', renderTable);
-  });
-
-  renderTable();
+    renderTable();
   </script>
 
-  <!-- Footer -->
-  <footer class="bg-green-700 text-white text-center py-5">
-    <p class="text-gray-100 text-sm sm:text-base">
-      © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
-    </p>
-  </footer>
-
+  <script src="sorce/app-shell.js"></script>
 </body>
 </html>

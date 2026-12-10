@@ -1,73 +1,89 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-   <link rel="icon" type="image/png" href="/img/MJU university.png" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>reg.mju</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบนักศึกษา — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
-      <!-- ใช้ฟอนต์ K2D -->
-    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <style type="text/tailwindcss">
-        @layer base {
-            body {
-            @apply font-k2d;
-            }
-        }
-
-        @layer utilities {
-            .font-k2d {
-            font-family: 'K2D', sans-serif;
-            }
-        }
-    </style>
-    
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
+<body class="min-h-screen flex flex-col">
 
-<body class="min-h-screen flex items-center justify-center px-6 py-12">
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md card p-6 sm:p-8">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="ตราสัญลักษณ์มหาวิทยาลัยแม่โจ้"
+          class="w-16 h-16 object-contain mb-3"
+        />
+        <span class="badge badge-green mb-2">Student Portal</span>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#1F2937]">เข้าสู่ระบบนักศึกษา</h1>
+        <p class="text-sm text-[#64748B] mt-1">ระบบลงทะเบียน มหาวิทยาลัยแม่โจ้</p>
+      </div>
 
-  <div class="bg-white rounded-3xl shadow-lg max-w-md w-full p-8 flex flex-col space-y-8 relative">
-    
-    <!-- โลโก้ -->
-    <div class="flex justify-center">
-      <img src="/img/mjudsefrkfl-removebg-preview.png" alt="Student Login Logo" class="h-28 object-contain" />
+      <!-- Login Form -->
+      <form action="MainPageStudent.html" method="get" class="space-y-4">
+        <div>
+          <label for="studentId" class="form-label">รหัสนักศึกษา</label>
+          <input
+            id="studentId"
+            name="studentId"
+            type="text"
+            inputmode="numeric"
+            placeholder="เช่น 670410XXXX"
+            autocomplete="username"
+            class="form-input tabular-nums"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="studentPassword" class="form-label !mb-0">รหัสผ่าน</label>
+            <button
+              type="button"
+              data-toggle-password="studentPassword"
+              aria-pressed="false"
+              class="text-xs font-medium text-[#087A43] hover:underline"
+            >
+              <span data-toggle-label>แสดง</span>
+            </button>
+          </div>
+          <input
+            id="studentPassword"
+            name="password"
+            type="password"
+            placeholder="กรอกรหัสผ่าน"
+            autocomplete="current-password"
+            class="form-input"
+          />
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="btn btn-primary w-full">
+            เข้าสู่ระบบ
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#E5E7EB] text-center">
+        <a href="SelectLogin.html" class="text-sm font-medium text-[#64748B] hover:text-[#087A43] transition-colors">
+          ← กลับไปหน้าเลือกประเภทผู้ใช้
+        </a>
+      </div>
     </div>
+  </main>
 
-    <!-- หัวข้อ -->
-    <h2 class="text-3xl font-extrabold text-green-800 text-center drop-shadow-sm">
-      เข้าสู่ระบบนักศึกษา
-    </h2>
+  <footer class="app-footer">
+    © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
+  </footer>
 
-    <!-- ฟอร์ม -->
-    <form class="flex flex-col space-y-6">
-      <div>
-        <label class="block text-gray-700 mb-2 font-semibold text-lg">รหัสนักศึกษา</label>
-        <input type="text" placeholder="เช่น 670410XXXX"
-          class="w-full px-4 py-3 border border-gray-300 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-green-300 transition" />
-      </div>
-      <div>
-        <label class="block text-gray-700 mb-2 font-semibold text-lg">รหัสผ่าน</label>
-        <input type="password"
-          class="w-full px-4 py-3 border border-gray-300 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-green-300 transition" />
-      </div>
-
-      <a href="MainPageStudent.html"
-        class="block bg-gradient-to-r from-green-600 to-green-800 text-white font-semibold py-4 rounded-3xl shadow-lg text-center hover:from-green-700 hover:to-green-900 transition">
-        เข้าสู่ระบบ
-      </a>
-    </form>
-
-    <!-- ปุ่มกลับ -->
-    <a href="SelectLogin.html"
-      class="text-green-700 hover:text-green-900 font-semibold text-center mt-4 cursor-pointer">
-      ← กลับไปหน้าเลือกประเภทผู้ใช้
-    </a>
-
-  </div>
-
+  <script src="sorce/app-shell.js"></script>
 </body>
-
 </html>

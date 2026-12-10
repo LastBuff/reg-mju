@@ -1,139 +1,230 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-  <link rel="icon" type="image/png" href="/img/MJU university.png" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>reg.mju</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าหลักนักศึกษา — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style type="text/tailwindcss">
-        @layer base {
-      body {
-        @apply font-k2d;
-      }
-    }
-
-    @layer utilities {
-      .font-k2d {
-        font-family: 'K2D', sans-serif;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
-<body class="bg-grey-50 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="bg-gray-50 text-green-700 py-2 shadow">
-        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+<body>
+  <div class="app-shell">
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-            <!-- ข้อความบรรทัดเดียว -->
-            <div class="flex items-center gap-2">
-                <!-- โลโก้ -->
-                <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png"
-                    alt="MJU Logo" class="w-24 h-auto">
-
-                <!-- ข้อความสองบรรทัด + เส้นแนวตั้ง -->
-                <div class="flex flex-col pr-2 border-r-2 border-gray-300">
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        ระบบลงทะเบียน
-                    </span>
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        มหาวิทยาลัยแม่โจ้
-                    </span>
-                </div>
-
-                <!-- รูปด้านหลังเส้น -->
-                <img src="/img/MJU university.png" alt="รูปหลังเส้น" class="w-24 h-auto rounded-md">
-            </div>
-
-            <!-- ปุ่มออกจากระบบ (เดสก์ท็อปเท่านั้น) -->
-            <div class="hidden md:block">
-                <a href="index.html"
-                    class="bg-green-700 hover:bg-red-600 text-white font-medium py-2 px-4 rounded transition duration-300 ease-in-out">
-                    Logout
-                </a>
-            </div>
+    <!-- Student Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="เมนูหลักนักศึกษา">
+      <a href="MainPageStudent.html" class="sidebar-brand">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="MJU Logo"
+        />
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">REG MJU</span>
+          <span class="sidebar-brand-sub">ระบบทะเบียนนักศึกษา</span>
         </div>
-    </header>
+      </a>
 
-  <!-- Navigation -->
-  <nav class="bg-green-700 relative">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-
-      <!-- ปุ่ม toggle menu (มือถือ) -->
-      <div class="flex justify-end md:hidden">
-        <button id="menuToggle" class="text-green-50 focus:outline-none" aria-label="Toggle menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- เมนู -->
-      <div id="menuContent"
-           class="hidden md:flex md:flex-row md:justify-end gap-4 mt-4 md:mt-0 text-green-50 font-medium text-left
-                  absolute top-full right-4 z-50 bg-green-700 shadow-lg rounded-md w-48 p-3
-                  md:static md:bg-transparent md:shadow-none md:rounded-none md:w-auto md:p-0">
-        <a href="index.html" class="block md:inline hover:underline py-1">หน้าแรก</a>
-        <a href="StudentTimeTable.html" class="block md:inline hover:underline py-1">ตารางเรียน</a>
-        <a href="ตารางใช้ห้อง.html" class="block md:inline hover:underline py-1">ตารางการใช้ห้องเรียน</a>
-        <a href="reg-calender.html" class="block md:inline hover:underline py-1">ปฏิทินการศึกษา</a>
-        <a href="index.html"class="block md:hidden bg-red-50 hover:bg-red-600 text-green-700
-         font-medium py-2 px-4 rounded shadow text-center mt-2">
-         Logout
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">เมนูหลัก</div>
+        <a href="MainPageStudent.html" class="sidebar-link active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          หน้าหลัก
+        </a>
+        <a href="StudentTimeTable.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          ตารางเรียน / สอบ
+        </a>
+        <a href="ตารางใช้ห้อง.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+          ตารางการใช้ห้องเรียน
+        </a>
+        <a href="reg-calender.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+          ปฏิทินการศึกษา
         </a>
 
+        <div class="sidebar-section-label mt-3">บริการภายนอก</div>
+        <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
+          ข่าวสารมหาวิทยาลัย
+        </a>
+        <a href="https://library.mju.ac.th/2022/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          ระบบ Library
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-logout">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          ออกจากระบบ
+        </a>
       </div>
+    </aside>
 
-    </div>
-  </nav>
-
-  <!-- Main -->
-  <main class="flex-grow max-w-5xl mx-auto my-6 p-6 bg-white rounded-lg">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- ประกาศ -->
-      <section class="bg-green-50 border border-green-200 p-6 rounded-lg shadow-sm">
-        <h2 class="text-xl font-bold text-green-800 mb-2">📢 ประกาศสำคัญ</h2>
-        <p class="text-gray-700">
-          โปรดตรวจสอบตารางเรียนภาคเรียนที่ 1 ปีการศึกษา 2568 ผ่านเมนู "ตารางเรียน"
-        </p>
-      </section>
-
-      <!-- ข่าว -->
-    <section class="bg-green-50 border border-green-200 p-6 rounded-lg shadow-sm">
-      <script src="/sorce/script.js"></script>
-        <h2 class="text-xl font-bold text-green-800 mb-4">ข่าวสาร</h2>
-        <div class="relative overflow-hidden">
-          <div id="carousel" class="flex transition-transform duration-500 ease-in-out">
-            <img src="/img/News1.jpg" class="w-full shrink-0 object-contain rounded" />
-            <img src="/img/News2.jpg" class="w-full shrink-0 object-contain rounded" />
-            <img src="/img/News3.gif" class="w-full shrink-0 object-contain rounded" />
-            <img src="/img/News4.jpg" class="w-full shrink-0 object-contain rounded" />
-          </div>
-
-            <!-- ปุ่มเลื่อน -->
-          <button id="prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow">⟨</button>
-          <button id="next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow">⟩</button>
+    <!-- Main Content Wrapper -->
+    <div class="app-content-wrap">
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button id="sidebarOpenBtn" type="button" class="topbar-menu-btn" aria-label="เปิดเมนู">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <span>Student Portal</span>
+            <span>/</span>
+            <span class="crumb-current">หน้าหลัก</span>
+          </nav>
         </div>
-      </section>
 
+        <div class="topbar-right">
+          <div class="user-pill">
+            <div class="user-avatar">นอ</div>
+            <div class="user-meta">
+              <span class="user-name">นางสาว นวพร อินธิแสง</span>
+              <span class="user-role">นักศึกษา • วิทยาการคอมพิวเตอร์</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="app-main">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">ภาพรวมการศึกษา</h1>
+            <p class="page-subtitle">ยินดีต้อนรับเข้าสู่ระบบบริการการศึกษา มหาวิทยาลัยแม่โจ้ • ภาคเรียนที่ 1/2568</p>
+          </div>
+          <a href="StudentTimeTable.html" class="btn btn-primary btn-sm">ดูตารางเรียน</a>
+        </div>
+
+        <!-- Student Summary & Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <section class="card lg:col-span-2">
+            <div class="card-header">
+              <h2 class="card-title">ข้อมูลนักศึกษา</h2>
+              <span class="badge badge-green">กำลังศึกษา</span>
+            </div>
+            <div class="card-body grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <div class="text-xs text-[#64748B] mb-0.5">ชื่อ-นามสกุล</div>
+                <div class="font-semibold text-[#1F2937]">นางสาว นวพร อินธิแสง</div>
+              </div>
+              <div>
+                <div class="text-xs text-[#64748B] mb-0.5">คณะ</div>
+                <div class="font-semibold text-[#1F2937]">วิทยาศาสตร์</div>
+              </div>
+              <div>
+                <div class="text-xs text-[#64748B] mb-0.5">หลักสูตร</div>
+                <div class="font-medium text-[#1F2937]">วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์</div>
+              </div>
+              <div>
+                <div class="text-xs text-[#64748B] mb-0.5">อาจารย์ที่ปรึกษา</div>
+                <div class="font-medium text-[#1F2937]">ผู้ช่วยศาสตราจารย์ ดร.สมนึก สินธุปวน</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">ทางลัดบริการ</h2>
+            </div>
+            <div class="card-body flex flex-col gap-2.5">
+              <a href="StudentTimeTable.html" class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] hover:border-[#087A43] hover:bg-[#E9F7EF]/40 transition-colors text-sm font-medium">
+                <span>ตารางเรียนและตารางสอบ</span>
+                <span class="text-[#087A43]">→</span>
+              </a>
+              <a href="ตารางใช้ห้อง.html" class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] hover:border-[#087A43] hover:bg-[#E9F7EF]/40 transition-colors text-sm font-medium">
+                <span>ตรวจสอบตารางใช้ห้องเรียน</span>
+                <span class="text-[#087A43]">→</span>
+              </a>
+              <a href="reg-calender.html" class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] hover:border-[#087A43] hover:bg-[#E9F7EF]/40 transition-colors text-sm font-medium">
+                <span>ปฏิทินการศึกษา 2568</span>
+                <span class="text-[#087A43]">→</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Announcements & News Carousel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- ประกาศสำคัญ -->
+          <section class="card lg:col-span-5 flex flex-col">
+            <div class="card-header">
+              <h2 class="card-title">ประกาศสำคัญ</h2>
+              <span class="badge badge-amber">ภาคเรียนที่ 1/2568</span>
+            </div>
+            <div class="card-body flex-1 space-y-4">
+              <div class="p-4 rounded-lg bg-[#E9F7EF] border border-[#C6E9D5]">
+                <div class="text-xs font-semibold text-[#087A43] mb-1">แจ้งเตือนตารางเรียน</div>
+                <p class="text-sm text-[#1F2937] leading-relaxed">
+                  โปรดตรวจสอบตารางเรียนภาคเรียนที่ 1 ปีการศึกษา 2568 ผ่านเมนู "ตารางเรียน"
+                </p>
+              </div>
+              <div class="text-xs text-[#64748B] flex items-center justify-between pt-2 border-t border-[#E5E7EB]">
+                <span>รายวิชาที่ลงทะเบียนภาคเรียนนี้</span>
+                <span class="font-semibold text-[#1F2937] tabular-nums">6 รายวิชา</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ข่าวสาร Carousel -->
+          <section class="card lg:col-span-7">
+            <div class="card-header">
+              <h2 class="card-title">ข่าวสารประชาสัมพันธ์</h2>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-carousel-dot class="w-2 h-2 rounded-full bg-[#087A43] transition-colors" aria-label="สไลด์ 1"></button>
+                <button type="button" data-carousel-dot class="w-2 h-2 rounded-full bg-gray-300 transition-colors" aria-label="สไลด์ 2"></button>
+                <button type="button" data-carousel-dot class="w-2 h-2 rounded-full bg-gray-300 transition-colors" aria-label="สไลด์ 3"></button>
+                <button type="button" data-carousel-dot class="w-2 h-2 rounded-full bg-gray-300 transition-colors" aria-label="สไลด์ 4"></button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="relative overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F8FAFC]">
+                <div id="carousel" class="flex transition-transform duration-500 ease-in-out">
+                  <img src="img/News1.jpg" alt="ข่าวประชาสัมพันธ์ 1" class="w-full h-56 sm:h-72 shrink-0 object-contain bg-[#F8FAFC]" />
+                  <img src="img/News2.jpg" alt="ข่าวประชาสัมพันธ์ 2" class="w-full h-56 sm:h-72 shrink-0 object-contain bg-[#F8FAFC]" />
+                  <img src="img/News3.gif" alt="ข่าวประชาสัมพันธ์ 3" class="w-full h-56 sm:h-72 shrink-0 object-contain bg-[#F8FAFC]" />
+                  <img src="img/News4.jpg" alt="ข่าวประชาสัมพันธ์ 4" class="w-full h-56 sm:h-72 shrink-0 object-contain bg-[#F8FAFC]" />
+                </div>
+
+                <button
+                  id="prev"
+                  type="button"
+                  aria-label="ภาพก่อนหน้า"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg bg-white/95 border border-[#E5E7EB] text-[#1F2937] hover:bg-[#E9F7EF] hover:text-[#087A43] flex items-center justify-center shadow-sm transition-colors"
+                >
+                  ‹
+                </button>
+                <button
+                  id="next"
+                  type="button"
+                  aria-label="ภาพถัดไป"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg bg-white/95 border border-[#E5E7EB] text-[#1F2937] hover:bg-[#E9F7EF] hover:text-[#087A43] flex items-center justify-center shadow-sm transition-colors"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
+      </footer>
     </div>
-  </main>
+  </div>
 
-  <script>
-    const toggleBtn = document.getElementById('menuToggle');
-    const menu = document.getElementById('menuContent');
-    toggleBtn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-    });
-  </script>
-
-  <!-- Footer -->
-  <footer class="bg-green-700 text-white text-center py-4">
-    <p>&copy; 2025 มหาวิทยาลัยของฉัน. สงวนลิขสิทธิ์.</p>
-  </footer>
-
+  <script src="sorce/app-shell.js"></script>
+  <script src="sorce/script.js"></script>
 </body>
 </html>

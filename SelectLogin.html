@@ -1,43 +1,81 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <link rel="icon" type="image/png" href="/img/MJU university.png" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>reg.mju</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เลือกประเภทผู้ใช้ — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
-      <!-- ใช้ฟอนต์ K2D -->
-    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <style type="text/tailwindcss">
-        @layer base {
-            body {
-            @apply font-k2d;
-            }
-        }
-
-        @layer utilities {
-            .font-k2d {
-            font-family: 'K2D', sans-serif;
-            }
-        }
-    </style>
-    
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
-<body class="bg-green-50 min-h-screen flex items-center justify-center">
+<body class="min-h-screen flex flex-col">
 
-  <div class="w-full max-w-xl bg-white rounded-2xl shadow-xl p-10 text-center space-y-6 relative">
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md card p-6 sm:p-8">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="ตราสัญลักษณ์มหาวิทยาลัยแม่โจ้"
+          class="w-16 h-16 object-contain mb-3"
+        />
+        <h1 class="text-xl sm:text-2xl font-bold text-[#1F2937]">เข้าสู่ระบบ REG MJU</h1>
+        <p class="text-sm text-[#64748B] mt-1">กรุณาเลือกประเภทผู้ใช้งานเพื่อเข้าสู่ระบบ</p>
+      </div>
 
-    <h1 class="text-3xl font-bold text-green-800">เข้าสู่ระบบ REG MJU</h1>
-    <p class="text-gray-600">กรุณาเลือกประเภทผู้ใช้</p>
-    
-    <div class="flex flex-col gap-4">
-      <a href="student-login.html" class="bg-green-700 hover:bg-green-800 text-white py-2 rounded-lg">นักศึกษา</a>
-      <a href="teacher-login.html" class="bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg">อาจารย์</a>
+      <!-- Role Options -->
+      <div class="space-y-3">
+        <a href="student-login.html" class="flex items-center justify-between p-4 rounded-lg border border-[#E5E7EB] hover:border-[#087A43] hover:bg-[#E9F7EF]/50 transition-colors group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-[#E9F7EF] text-[#087A43] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-[#1F2937] group-hover:text-[#087A43]">นักศึกษา (Student)</div>
+              <div class="text-xs text-[#64748B]">ตารางเรียน ตารางห้องเรียน และปฏิทินการศึกษา</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#94A3B8] group-hover:text-[#087A43] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a href="teacher-login.html" class="flex items-center justify-between p-4 rounded-lg border border-[#E5E7EB] hover:border-[#087A43] hover:bg-[#E9F7EF]/50 transition-colors group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-[#E9F7EF] text-[#087A43] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-[#1F2937] group-hover:text-[#087A43]">อาจารย์ (Teacher)</div>
+              <div class="text-xs text-[#64748B]">ตารางสอน ตารางใช้ห้องเรียน และบันทึกเกรด</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#94A3B8] group-hover:text-[#087A43] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[#E5E7EB] text-center">
+        <a href="index.html" class="text-sm font-medium text-[#64748B] hover:text-[#087A43] transition-colors">
+          ← กลับไปหน้าแรก
+        </a>
+      </div>
     </div>
-  </div>
+  </main>
+
+  <footer class="app-footer">
+    © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
+  </footer>
 
 </body>
 </html>

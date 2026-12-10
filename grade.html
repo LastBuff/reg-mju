@@ -1,294 +1,306 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <link rel="icon" type="image/png" href="/img/MJU university.png" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>reg.mju</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บันทึกเกรดนักศึกษา — REG MJU</title>
+  <link rel="icon" type="image/png" href="img/MJU_LOGO.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  
-    <!-- ใช้ฟอนต์ K2D -->
-    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <style type="text/tailwindcss">
-        @layer base {
-            body {
-            @apply font-k2d;
-            }
-        }
-
-        @layer utilities {
-            .font-k2d {
-            font-family: 'K2D', sans-serif;
-            }
-        }
-    </style>
-
+  <link rel="stylesheet" href="sorce/design-system.css" />
 </head>
-
 <body>
-      <header class="bg-gray-50 text-green-700 py-2 shadow">
-        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-            <!-- ข้อความบรรทัดเดียว -->
-            <div class="flex items-center gap-2">
-                <!-- โลโก้ -->
-                <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png"
-                    alt="MJU Logo" class="w-24 h-auto">
-
-                <!-- ข้อความสองบรรทัด + เส้นแนวตั้ง -->
-                <div class="flex flex-col pr-2 border-r-2 border-gray-300">
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        ระบบลงทะเบียน
-                    </span>
-                    <span class="text-lg md:text-xl font-medium leading-snug">
-                        มหาวิทยาลัยแม่โจ้
-                    </span>
-                </div>
-
-                <!-- รูปด้านหลังเส้น -->
-                <img src="/img/MJU university.png" alt="รูปหลังเส้น" class="w-24 h-auto rounded-md">
-            </div>
-
-            <!-- ปุ่มออกจากระบบ (เดสก์ท็อปเท่านั้น) -->
-            <div class="hidden md:block">
-                <a href="index.html"
-                    class="bg-green-700 hover:bg-red-600 text-white font-medium py-2 px-4 rounded transition duration-300 ease-in-out">
-                    Logout
-                </a>
-            </div>
+    <!-- Teacher Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="เมนูหลักอาจารย์">
+      <a href="MainPageTeacher.html" class="sidebar-brand">
+        <img
+          src="img/MJU_LOGO.svg.png"
+          onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/960px-MJU_LOGO.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';"
+          alt="MJU Logo"
+        />
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">REG MJU</span>
+          <span class="sidebar-brand-sub">ระบบทะเบียนอาจารย์</span>
         </div>
-    </header>
+      </a>
 
-  <!-- Navigation -->
-  <nav class="bg-green-700 relative">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      <div class="flex justify-end md:hidden">
-        <button id="menuToggle" class="text-green-50 focus:outline-none" aria-label="Toggle menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-      <div id="menuContent"
-           class="hidden md:flex md:flex-row md:justify-end gap-4 mt-4 md:mt-0 text-green-50 font-medium text-left
-                  absolute top-full right-4 z-50 bg-green-700 shadow-lg rounded-md w-48 p-3
-                  md:static md:bg-transparent md:shadow-none md:rounded-none md:w-auto md:p-0">
-        <a href="index.html" class="block md:inline hover:underline py-1">หน้าแรก</a>
-        <a href="TeachersSchedule.html" class="block md:inline hover:underline py-1">ตารางสอน</a>
-        <a href="grade.html" class="block md:inline hover:underline py-1">บันทึกเกรดรายบุคคล</a>
-        <a href="https://pr.mju.ac.th/" target="_blank" class="block md:inline hover:underline py-1">ข่าวสาร</a>
-        <a href="index.html"class="block md:hidden bg-red-50 hover:bg-red-600 text-green-700
-         font-medium py-2 px-4 rounded shadow text-center mt-2">
-         Logout
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">เมนูหลัก</div>
+        <a href="MainPageTeacher.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          หน้าหลัก
+        </a>
+        <a href="TeachersSchedule.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          ตารางสอน
+        </a>
+        <a href="ตารางใช้ห้อง.html" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+          ตารางการใช้ห้องเรียน
+        </a>
+        <a href="grade.html" class="sidebar-link active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          บันทึกเกรดรายบุคคล
+        </a>
+
+        <div class="sidebar-section-label mt-3">บริการภายนอก</div>
+        <a href="https://pr.mju.ac.th/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
+          ข่าวสารมหาวิทยาลัย
+        </a>
+        <a href="https://library.mju.ac.th/2022/" target="_blank" rel="noopener" class="sidebar-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          ระบบ Library
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-logout">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          ออกจากระบบ
         </a>
       </div>
-    </div>
-  </nav>
+    </aside>
 
+    <!-- Main Wrapper -->
+    <div class="app-content-wrap">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button id="sidebarOpenBtn" type="button" class="topbar-menu-btn" aria-label="เปิดเมนู">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="MainPageTeacher.html">Teacher Portal</a>
+            <span>/</span>
+            <span class="crumb-current">บันทึกเกรดนักศึกษา</span>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-pill">
+            <div class="user-avatar">
+              <img src="img/Teacher_pic.png" alt="อรรถวิท ชังคมานนท์" />
+            </div>
+            <div class="user-meta">
+              <span class="user-name">อ. อรรถวิท ชังคมานนท์</span>
+              <span class="user-role">อาจารย์ • วิทยาการคอมพิวเตอร์</span>
+            </div>
+          </div>
+        </div>
       </header>
-  <div class="max-w-screen-xl mx-auto bg-white p-8 sm:p-8 rounded-xl">
-    <h1 class="text-3xl font-bold text-green-800 mb-10 text-center">บันทึกเกรดนักศึกษา</h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-      <!-- รายวิชา -->
-      <div>
-        <label class="block text-black-700 mb-1">รายวิชา</label>
-        <select class="w-full border rounded px-3 py-2">
-          <option value="">-- เลือกรายวิชา --</option>
-          <option value="">เว็บเทคโนโลยี Web Technology</option>
-          <option value="">ฐานข้อมูลโครงสร้างเชิงสัมพันธ์ Structure Relational Database</option>
-        </select>
-      </div>
+      <main class="app-main space-y-6">
+        <div class="page-header !mb-0">
+          <div>
+            <h1 class="page-title">บันทึกเกรดนักศึกษา</h1>
+            <p class="page-subtitle">เลือกรายวิชา กลุ่ม และปีการศึกษา จากนั้นกรอกคะแนน หน่วยกิต และเกรดให้ครบถ้วน</p>
+          </div>
+          <span class="badge badge-green">นักศึกษา 5 คน (เรียงตามรหัสอัตโนมัติ)</span>
+        </div>
 
-      <!-- กลุ่ม -->
-      <div>
-        <label class="block text-black-700 mb-1">กลุ่ม</label>
-        <select class="w-full border rounded px-3 py-2">
-          <option value="">-- เลือกกลุ่ม --</option>
-          <option value="1">กลุ่ม 1</option>
-          <option value="2">กลุ่ม 2</option>
-        </select>
-      </div>
+        <!-- Course / Group / Year Filter -->
+        <section class="card">
+          <div class="card-body grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="courseSelect" class="form-label">รายวิชา</label>
+              <select id="courseSelect" class="form-select">
+                <option value="">-- เลือกรายวิชา --</option>
+                <option value="10301231">เว็บเทคโนโลยี Web Technology</option>
+                <option value="10301223">ฐานข้อมูลโครงสร้างเชิงสัมพันธ์ Structure Relational Database</option>
+              </select>
+            </div>
 
-      <!-- ปีการศึกษา -->
-      <div>
-        <label class="block text-black-700 mb-1">ปีการศึกษา</label>
-        <select class="w-full border rounded px-3 py-2">
-          <option value="">-- เลือกปีการศึกษา --</option>
-          <option value="2567">2567/1</option>
-          <option value="2568">2568/2</option>
-        </select>
-      </div>
+            <div>
+              <label for="groupSelect" class="form-label">กลุ่ม</label>
+              <select id="groupSelect" class="form-select">
+                <option value="">-- เลือกกลุ่ม --</option>
+                <option value="1">กลุ่ม 1</option>
+                <option value="2">กลุ่ม 2</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="yearSelect" class="form-label">ปีการศึกษา</label>
+              <select id="yearSelect" class="form-select tabular-nums">
+                <option value="">-- เลือกปีการศึกษา --</option>
+                <option value="2567">2567/1</option>
+                <option value="2568">2568/2</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grade Entry Form -->
+        <form action="MainPageTeacher.html" method="get" class="card">
+          <div class="card-header">
+            <h2 class="card-title">รายชื่อนักศึกษา</h2>
+            <span class="text-xs text-[#64748B]">คะแนน 0–100 • หน่วยกิต 1–6</span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <div class="data-table-wrap">
+              <table class="data-table min-w-[700px]">
+                <thead>
+                  <tr>
+                    <th class="text-center w-16">ลำดับ</th>
+                    <th class="w-36">รหัสนักศึกษา</th>
+                    <th>ชื่อนักศึกษา</th>
+                    <th class="w-32">คะแนน</th>
+                    <th class="w-28">หน่วยกิต</th>
+                    <th class="w-32">เกรด</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                  <tr>
+                    <td class="text-center tabular-nums text-[#64748B]">1</td>
+                    <td class="font-medium tabular-nums">6704101356</td>
+                    <td class="font-medium">นางสาวพจมา คูเชอร์</td>
+                    <td>
+                      <input type="number" name="score1" min="0" max="100" placeholder="0-100" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <input type="number" name="credit1" min="1" max="6" placeholder="1-6" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <select name="grade1" class="form-select">
+                        <option value="">เลือก</option>
+                        <option>A</option>
+                        <option>B+</option>
+                        <option>B</option>
+                        <option>C+</option>
+                        <option>C</option>
+                        <option>D+</option>
+                        <option>D</option>
+                        <option>F</option>
+                      </select>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center tabular-nums text-[#64748B]">2</td>
+                    <td class="font-medium tabular-nums">6704101341</td>
+                    <td class="font-medium">นางสาวนวพร อินธิแสง</td>
+                    <td>
+                      <input type="number" name="score2" min="0" max="100" placeholder="0-100" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <input type="number" name="credit2" min="1" max="6" placeholder="1-6" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <select name="grade2" class="form-select">
+                        <option value="">เลือก</option>
+                        <option>A</option>
+                        <option>B+</option>
+                        <option>B</option>
+                        <option>C+</option>
+                        <option>C</option>
+                        <option>D+</option>
+                        <option>D</option>
+                        <option>F</option>
+                      </select>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center tabular-nums text-[#64748B]">3</td>
+                    <td class="font-medium tabular-nums">6704101393</td>
+                    <td class="font-medium">นางสาวชนากานต์ โสสุข</td>
+                    <td>
+                      <input type="number" name="score3" min="0" max="100" placeholder="0-100" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <input type="number" name="credit3" min="1" max="6" placeholder="1-6" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <select name="grade3" class="form-select">
+                        <option value="">เลือก</option>
+                        <option>A</option>
+                        <option>B+</option>
+                        <option>B</option>
+                        <option>C+</option>
+                        <option>C</option>
+                        <option>D+</option>
+                        <option>D</option>
+                        <option>F</option>
+                      </select>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center tabular-nums text-[#64748B]">4</td>
+                    <td class="font-medium tabular-nums">6704101331</td>
+                    <td class="font-medium">นายธนกฤต เลิศประเสริฐ</td>
+                    <td>
+                      <input type="number" name="score4" min="0" max="100" placeholder="0-100" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <input type="number" name="credit4" min="1" max="6" placeholder="1-6" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <select name="grade4" class="form-select">
+                        <option value="">เลือก</option>
+                        <option>A</option>
+                        <option>B+</option>
+                        <option>B</option>
+                        <option>C+</option>
+                        <option>C</option>
+                        <option>D+</option>
+                        <option>D</option>
+                        <option>F</option>
+                      </select>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center tabular-nums text-[#64748B]">5</td>
+                    <td class="font-medium tabular-nums">6704101408</td>
+                    <td class="font-medium">นายรพีพงศ์ ดวงคำฟู</td>
+                    <td>
+                      <input type="number" name="score5" min="0" max="100" placeholder="0-100" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <input type="number" name="credit5" min="1" max="6" placeholder="1-6" class="form-input tabular-nums" />
+                    </td>
+                    <td>
+                      <select name="grade5" class="form-select">
+                        <option value="">เลือก</option>
+                        <option>A</option>
+                        <option>B+</option>
+                        <option>B</option>
+                        <option>C+</option>
+                        <option>C</option>
+                        <option>D+</option>
+                        <option>D</option>
+                        <option>F</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-5 border-t border-[#E5E7EB]">
+              <a href="MainPageTeacher.html" class="btn btn-secondary">ยกเลิก</a>
+              <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <footer class="app-footer">
+        © 2025 มหาวิทยาลัยแม่โจ้. สงวนลิขสิทธิ์.
+      </footer>
     </div>
-
-    <form action="MainPageTeacher.html" method="get">
-      <!-- ห่อ table ด้วย div เพื่อให้เลื่อนได้ในมือถือ -->
-      <div class="overflow-x-auto">
-        <table class="w-full table-fixed border border-green-300 border-collapse text-center text-sm mb-6 min-w-[600px]">
-          <thead class="bg-green-100">
-            <tr>
-              <th class="border border-green-300 px-2 py-2">ลำดับ</th>
-              <th class="border border-green-300 px-2 py-2">รหัสนักศึกษา</th>
-              <th class="border border-green-300 px-2 py-2">ชื่อนักศึกษา</th>
-              <th class="border border-green-300 px-2 py-2">คะแนน</th>
-              <th class="border border-green-300 px-2 py-2">หน่วยกิต</th>
-              <th class="border border-green-300 px-2 py-2">เกรด</th>
-            </tr>
-          </thead>
-          <tbody id="studentTableBody">
-            <!-- นักศึกษาคนที่ 1 -->
-            <tr>
-              <td class="border px-2 py-2">1</td>
-              <td class="border px-2 py-2">6704101356</td>
-              <td class="border px-2 py-2">นางสาวพจมา คูเชอร์</td>
-              <td class="border px-2 py-2">
-                <input type="number" name="score1" min="0" max="100" class="w-full min-w-[80px] border rounded px-2 py-1" />
-              </td>
-              <td class="border px-2 py-2">
-                <input type="number" name="credit1" class="w-full border rounded px-2 py-1" min="1" max="6" />
-              </td>
-              <td class="border px-2 py-2">
-                <select name="grade1" class="w-full border rounded px-2 py-1 text-sm">
-                  <option value="">เลือก</option>
-                  <option>A</option>
-                  <option>B+</option>
-                  <option>B</option>
-                  <option>C+</option>
-                  <option>C</option>
-                  <option>D+</option>
-                  <option>D</option>
-                  <option>F</option>
-                </select>
-              </td>
-            </tr>
-
-            <!-- คนที่ 2-5 -->
-            <tr>
-              <td class="border px-2 py-2">2</td>
-              <td class="border px-2 py-2">6704101341</td>
-              <td class="border px-2 py-2">นางสาวนวพร อินธิแสง</td>
-              <td class="border px-2 py-2">
-                <input type="number" name="score2" min="0" max="100" class="w-full border rounded px-2 py-1" />
-              </td>
-              <td class="border px-2 py-2">
-                <input type="number" name="credit2" class="w-full border rounded px-2 py-1" min="1" max="6" />
-              </td>
-              <td class="border px-2 py-2">
-                <select name="grade2" class="w-full border rounded px-2 py-1 text-sm">
-                  <option value="">เลือก</option>
-                  <option>A</option>
-                  <option>B+</option>
-                  <option>B</option>
-                  <option>C+</option>
-                  <option>C</option>
-                  <option>D+</option>
-                  <option>D</option>
-                  <option>F</option>
-                </select>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="border px-2 py-2">3</td>
-              <td class="border px-2 py-2">6704101393</td>
-              <td class="border px-2 py-2">นางสาวชนากานต์ โสสุข</td>
-              <td class="border px-2 py-2">
-                <input type="number" name="score3" min="0" max="100" class="w-full border rounded px-2 py-1" />
-              </td>
-              <td class="border px-2 py-2">
-                <input type="number" name="credit3" class="w-full border rounded px-2 py-1" min="1" max="6" />
-              </td>
-              <td class="border px-2 py-2">
-                <select name="grade3" class="w-full border rounded px-2 py-1 text-sm">
-                  <option value="">เลือก</option>
-                  <option>A</option>
-                  <option>B+</option>
-                  <option>B</option>
-                  <option>C+</option>
-                  <option>C</option>
-                  <option>D+</option>
-                  <option>D</option>
-                  <option>F</option>
-                </select>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="border px-2 py-2">4</td>
-              <td class="border px-2 py-2">6704101331</td>
-              <td class="border px-2 py-2">นายธนกฤต เลิศประเสริฐ</td>
-              <td class="border px-2 py-2">
-                <input type="number" name="score4" min="0" max="100" class="w-full border rounded px-2 py-1" />
-              </td>
-              <td class="border px-2 py-2">
-                <input type="number" name="credit4" class="w-full border rounded px-2 py-1" min="1" max="6" />
-              </td>
-              <td class="border px-2 py-2">
-                <select name="grade4" class="w-full border rounded px-2 py-1 text-sm">
-                  <option value="">เลือก</option>
-                  <option>A</option>
-                  <option>B+</option>
-                  <option>B</option>
-                  <option>C+</option>
-                  <option>C</option>
-                  <option>D+</option>
-                  <option>D</option>
-                  <option>F</option>
-                </select>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="border px-2 py-2">5</td>
-              <td class="border px-2 py-2">6704101408</td>
-              <td class="border px-2 py-2">นายรพีพงศ์ ดวงคำฟู</td>
-              <td class="border px-2 py-2">
-                <input type="number" name="score5" min="0" max="100" class="w-full border rounded px-2 py-1" />
-              </td>
-              <td class="border px-2 py-2">
-                <input type="number" name="credit5" class="w-full border rounded px-2 py-1" min="1" max="6" />
-              </td>
-              <td class="border px-2 py-2">
-                <select name="grade5" class="w-full border rounded px-2 py-1 text-sm">
-                  <option value="">เลือก</option>
-                  <option>A</option>
-                  <option>B+</option>
-                  <option>B</option>
-                  <option>C+</option>
-                  <option>C</option>
-                  <option>D+</option>
-                  <option>D</option>
-                  <option>F</option>
-                </select>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="text-center mt-10">
-        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow">
-          บันทึกข้อมูล
-        </button>
-      </div>
-    </form>
   </div>
 
-  <!-- Footer -->
-  <footer class="bg-green-700 text-white text-center py-4">
-    <p>&copy; 2025 มหาวิทยาลัยของฉัน. สงวนลิขสิทธิ์.</p>
-  </footer>
-
-    <!-- Script toggle menu -->
-  <script>
-    const toggleBtn = document.getElementById('menuToggle');
-    const menu = document.getElementById('menuContent');
-    toggleBtn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-    });
-  </script>
-
+  <script src="sorce/app-shell.js"></script>
   <script src="sorce/sort.js"></script>
 </body>
 </html>
