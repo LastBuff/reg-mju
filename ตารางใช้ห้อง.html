@@ -141,7 +141,49 @@
             <span class="text-xs text-[#64748B]">เวลา 08:00 - 17:00 น.</span>
           </div>
           <div class="p-4 sm:p-5">
-            <div class="data-table-wrap">
+            <!-- Mobile Daily Room Schedule -->
+            <div class="md:hidden space-y-4" data-day-tabs>
+              <div class="flex gap-1.5">
+                <button type="button" class="day-pill active" data-day-pill="mon">จ.</button>
+                <button type="button" class="day-pill" data-day-pill="tue">อ.</button>
+                <button type="button" class="day-pill" data-day-pill="wed">พ.</button>
+                <button type="button" class="day-pill" data-day-pill="thu">พฤ.</button>
+                <button type="button" class="day-pill" data-day-pill="fri">ศ.</button>
+              </div>
+
+              <div data-day-panel="mon" class="space-y-2 text-sm tabular-nums">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BBE8CD] bg-[#E9F7EF]/40"><span class="font-medium">09:00 - 11:00</span><span class="badge badge-green">GEN101</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60"><span class="font-medium">13:00 - 15:00</span><span class="badge badge-blue">AGR202</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] text-[#64748B]"><span>08-09, 11-12, 15-17</span><span class="badge badge-gray">ว่าง</span></div>
+              </div>
+
+              <div data-day-panel="tue" class="hidden space-y-2 text-sm tabular-nums">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BBE8CD] bg-[#E9F7EF]/40"><span class="font-medium">09:00 - 11:00</span><span class="badge badge-green">GEN102</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60"><span class="font-medium">14:00 - 16:00</span><span class="badge badge-blue">AGR203</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] text-[#64748B]"><span>08-09, 11-14, 16-17</span><span class="badge badge-gray">ว่าง</span></div>
+              </div>
+
+              <div data-day-panel="wed" class="hidden space-y-2 text-sm tabular-nums">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BBE8CD] bg-[#E9F7EF]/40"><span class="font-medium">09:00 - 11:00</span><span class="badge badge-green">GEN103</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60"><span class="font-medium">13:00 - 15:00</span><span class="badge badge-blue">AGR204</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] text-[#64748B]"><span>08-09, 11-12, 15-17</span><span class="badge badge-gray">ว่าง</span></div>
+              </div>
+
+              <div data-day-panel="thu" class="hidden space-y-2 text-sm tabular-nums">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BBE8CD] bg-[#E9F7EF]/40"><span class="font-medium">09:00 - 11:00</span><span class="badge badge-green">GEN104</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60"><span class="font-medium">13:00 - 15:00</span><span class="badge badge-blue">AGR205</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] text-[#64748B]"><span>08-09, 11-12, 15-17</span><span class="badge badge-gray">ว่าง</span></div>
+              </div>
+
+              <div data-day-panel="fri" class="hidden space-y-2 text-sm tabular-nums">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BBE8CD] bg-[#E9F7EF]/40"><span class="font-medium">09:00 - 11:00</span><span class="badge badge-green">GEN105</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60"><span class="font-medium">13:00 - 15:00</span><span class="badge badge-blue">AGR206</span></div>
+                <div class="flex items-center justify-between p-3 rounded-lg border border-[#E5E7EB] text-[#64748B]"><span>08-09, 11-12, 15-17</span><span class="badge badge-gray">ว่าง</span></div>
+              </div>
+            </div>
+
+            <!-- Desktop Weekly Room Table -->
+            <div class="hidden md:block data-table-wrap">
               <table class="data-table min-w-[760px] text-center">
                 <thead>
                   <tr>

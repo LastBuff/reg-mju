@@ -154,7 +154,11 @@
             </div>
           </div>
           <div class="p-4 sm:p-5">
-            <div class="data-table-wrap">
+            <!-- Mobile Chronological Event Cards -->
+            <div id="calendarMobileList" class="md:hidden space-y-2.5"></div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block data-table-wrap">
               <table class="data-table min-w-[640px]">
                 <thead>
                   <tr>
@@ -282,7 +286,9 @@
       const year = document.getElementById('academicYear').value;
       const sem = document.getElementById('semester').value;
       const body = document.getElementById('calendarBody');
+      const mobileList = document.getElementById('calendarMobileList');
       body.innerHTML = '';
+      if (mobileList) mobileList.innerHTML = '';
 
       const refSet = getReferencedCalendarSet(set);
       const dataForSet = calendarData[refSet];
@@ -296,6 +302,13 @@
             </td>
           </tr>
         `;
+        if (mobileList) {
+          mobileList.innerHTML = `
+            <div class="py-8 text-center text-sm text-[#64748B] border border-dashed border-[#E5E7EB] rounded-lg">
+              ไม่พบข้อมูลปฏิทินการศึกษาสำหรับปีการศึกษาและภาคเรียนที่เลือก
+            </div>
+          `;
+        }
         return;
       }
 
@@ -305,13 +318,16 @@
 
         let rowClass = '';
         let itemHtml = event.item;
+        let mobileCardClass = 'border-[#E5E7EB] bg-white';
 
         if (isSemesterEdge) {
           rowClass = 'bg-[#FFFBEB]';
           itemHtml = `<span class="font-semibold text-[#B45309]">${event.item}</span>`;
+          mobileCardClass = 'border-[#FDE68A] bg-[#FFFBEB]';
         } else if (!isSub) {
           rowClass = 'bg-[#E9F7EF]/45';
           itemHtml = `<span class="font-semibold text-[#1F2937]">${event.item}</span>`;
+          mobileCardClass = 'border-[#BBE8CD] bg-[#E9F7EF]/50';
         } else {
           itemHtml = `<span class="pl-4 text-[#64748B]">${event.item}</span>`;
         }
@@ -333,6 +349,24 @@
             </td>
           </tr>
         `;
+
+        if (mobileList) {
+          mobileList.innerHTML += `
+            <div class="p-3.5 rounded-lg border ${mobileCardClass}">
+              <div class="text-sm ${isSub ? 'text-[#475569]' : 'font-semibold text-[#1F2937]'} mb-2">${event.item}</div>
+              <div class="grid grid-cols-2 gap-2 text-xs tabular-nums pt-2 border-t border-black/5">
+                <div>
+                  <div class="text-[#64748B]">เริ่มต้น</div>
+                  <div class="font-medium text-[#1F2937]">${event.start} (${event.startTime} น.)</div>
+                </div>
+                <div>
+                  <div class="text-[#64748B]">สิ้นสุด</div>
+                  <div class="font-medium text-[#1F2937]">${event.end} (${event.endTime} น.)</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
       });
 
       if (window.lucide) lucide.createIcons();
