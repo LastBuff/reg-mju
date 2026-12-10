@@ -136,7 +136,55 @@
             <span class="text-xs text-[#64748B]">เลื่อนแนวนอนบนหน้าจอขนาดเล็กเพื่อดูครบทุกช่วงเวลา</span>
           </div>
           <div class="p-4 sm:p-5">
-            <div class="data-table-wrap">
+            <!-- Mobile Day Selector (Reference Mobile UI) -->
+            <div class="md:hidden space-y-4" data-day-tabs>
+              <div class="flex gap-1.5">
+                <button type="button" class="day-pill active" data-day-pill="mon">จ.</button>
+                <button type="button" class="day-pill" data-day-pill="tue">อ.</button>
+                <button type="button" class="day-pill" data-day-pill="wed">พ.</button>
+                <button type="button" class="day-pill" data-day-pill="thu">พฤ.</button>
+                <button type="button" class="day-pill" data-day-pill="fri">ศ.</button>
+              </div>
+
+              <div data-day-panel="mon" class="space-y-2.5">
+                <div class="course-block tone-blue">
+                  <div class="text-xs font-semibold text-[#1D4ED8] tabular-nums">09:00 - 12:00</div>
+                  <div class="course-block-code">10301231 • เว็บเทคโนโลยี</div>
+                  <div class="course-block-meta">กลุ่ม 1 • Lab คอม3-4 (ห้อง 105)</div>
+                </div>
+              </div>
+
+              <div data-day-panel="tue" class="hidden space-y-2.5">
+                <div class="course-block tone-blue">
+                  <div class="text-xs font-semibold text-[#1D4ED8] tabular-nums">08:00 - 10:00</div>
+                  <div class="course-block-code">10301231 • เว็บเทคโนโลยี</div>
+                  <div class="course-block-meta">กลุ่ม 1 • Lab คอม3-4 (ห้อง 105)</div>
+                </div>
+              </div>
+
+              <div data-day-panel="wed" class="hidden">
+                <div class="text-center py-6 text-sm text-[#94A3B8] border border-dashed border-[#E5E7EB] rounded-lg">ไม่มีรายวิชาสอนในวันพุธ</div>
+              </div>
+
+              <div data-day-panel="thu" class="hidden space-y-2.5">
+                <div class="course-block tone-teal">
+                  <div class="text-xs font-semibold text-[#0F766E] tabular-nums">13:00 - 15:00</div>
+                  <div class="course-block-code">10301223 • ฐานข้อมูลโครงสร้างเชิงสัมพันธ์</div>
+                  <div class="course-block-meta">กลุ่ม 1 • Lab คอม3-4 (105)</div>
+                </div>
+              </div>
+
+              <div data-day-panel="fri" class="hidden space-y-2.5">
+                <div class="course-block tone-teal">
+                  <div class="text-xs font-semibold text-[#0F766E] tabular-nums">13:00 - 16:00</div>
+                  <div class="course-block-code">10301223 • ฐานข้อมูลโครงสร้างเชิงสัมพันธ์</div>
+                  <div class="course-block-meta">กลุ่ม 1 • Lab คอม3-4 (105)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Weekly Grid -->
+            <div class="hidden md:block data-table-wrap">
               <table class="timetable-grid">
                 <thead>
                   <tr>

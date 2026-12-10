@@ -7,9 +7,12 @@
   /* Brand Colors */
   --mju-green: #087A43;
   --mju-green-action: #16A05A;
+  --mju-green-hover: #0A8B4B;
   --mju-green-dark: #075C35;
   --mju-green-light: #E9F7EF;
-  --mju-green-border: #C6E9D5;
+  --mju-green-soft: #DDF5E6;
+  --mju-table-head: #C9F0D8;
+  --mju-green-border: #BBE8CD;
 
   /* Neutrals */
   --bg-page: #F5F7F6;
@@ -181,9 +184,14 @@ body {
 }
 
 .sidebar-link.active {
-  background-color: var(--mju-green-light);
-  color: var(--mju-green);
+  background-color: var(--mju-green);
+  color: #FFFFFF;
   font-weight: 600;
+}
+
+.sidebar-link.active:hover {
+  background-color: var(--mju-green-hover);
+  color: #FFFFFF;
 }
 
 .sidebar-footer {
@@ -577,14 +585,12 @@ body {
 }
 
 .data-table thead th {
-  background-color: #F8FAFC;
-  color: var(--text-secondary);
-  font-size: 12px;
+  background-color: var(--mju-table-head);
+  color: var(--mju-green-dark);
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--mju-green-border);
   white-space: nowrap;
 }
 
@@ -613,12 +619,12 @@ body {
 }
 
 .timetable-grid thead th {
-  background-color: #F8FAFC;
-  color: var(--text-secondary);
+  background-color: var(--mju-table-head);
+  color: var(--mju-green-dark);
   font-weight: 600;
   font-size: 12px;
   padding: 10px 6px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--mju-green-border);
   text-align: center;
 }
 
@@ -745,5 +751,86 @@ body {
   .card {
     border: none !important;
     box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation & Day Selector (Reference Mobile UI)
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .has-bottom-nav .app-content-wrap {
+    padding-bottom: 68px;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    z-index: 32;
+    padding: 4px 6px;
+  }
+
+  .mobile-bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mobile-bottom-item svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+  }
+
+  .mobile-bottom-item.active {
+    color: var(--mju-green);
+    font-weight: 600;
+    background-color: var(--mju-green-light);
+  }
+}
+
+.day-pill {
+  flex: 1;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.day-pill.active {
+  background-color: var(--mju-green);
+  border-color: var(--mju-green);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
